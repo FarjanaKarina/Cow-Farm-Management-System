@@ -1,0 +1,34 @@
+﻿@model CowFarm.Models.Vaccine
+@{
+    ViewData["Title"] = "Delete Vaccine Record";
+}
+
+<div class="container mt-4">
+    <div class="card p-4 shadow-sm" style="max-width:600px;">
+        <h2 class="text-center mb-4" style="color:#c9302c;">Delete Vaccine Record</h2>
+        <dl class="row">
+            <dt class="col-sm-4">Cow</dt>
+            <dd class="col-sm-8">@Model.Cow?.Name</dd>
+
+            <dt class="col-sm-4">Vaccine Name</dt>
+            <dd class="col-sm-8">@Model.VaccineName</dd>
+
+            <dt class="col-sm-4">Vaccination Date</dt>
+            <dd class="col-sm-8">@Model.VaccinationDate.ToShortDateString()</dd>
+
+            <dt class="col-sm-4">Next Due Date</dt>
+            <dd class="col-sm-8">@Model.NextDueDate.ToShortDateString()</dd>
+
+            <dt class="col-sm-4">Veterinarian</dt>
+            <dd class="col-sm-8">@Model.VetName</dd>
+        </dl>
+
+        <form asp-action="DeleteConfirmed" method="post">
+            <input type="hidden" asp-for="Id" />
+            <div class="text-center">
+                <button type="submit" class="btn btn-danger">Delete</button>
+                <a asp-action="Index" class="btn btn-secondary ms-2">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>

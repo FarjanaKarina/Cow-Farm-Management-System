@@ -1,0 +1,120 @@
+﻿@{
+    ViewData["Title"] = "Vaccine Records";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4" style="color:#2a6f4b;">Vaccine Records</h2>
+    <div class="text-end mb-3">
+        <a asp-action="Create" class="btn btn-success">Add New Vaccine</a>
+    </div>
+
+    <!-- The table structure is the same, but the ID is added and the tbody is empty -->
+    <table id="vaccinesTable" class="table table-bordered table-striped" style="width:100%">
+        <thead class="table-dark">
+            <tr>
+                <th>Cow Name</th>
+                <th>Vaccine</th>
+                <th>Vaccination Date</th>
+                <th>Next Due Date</th>
+                <th>Veterinarian</th>
+                <th>Remarks</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- This is left empty. DataTables will populate it. -->
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Store the DataTable instance in a variable so we can refresh it later
+            var table = $('#vaccinesTable').DataTable({
+                "ajax": {
+                    // This URL points to the controller action that returns the JSON data
+                    "url": "@Url.Action("GetVaccines","Vaccines")",
+                    "type": "GET",
+                    "datatype": "json"
+                },
+                // This 'columns' array maps the JSON data to the table columns
+                "columns": [
+                    // The "data" property MUST match the camelCase JSON property from your controller
+                    { "data": "cowName", "defaultContent": "N/A" },
+                    { "data": "vaccineName" },
+                    { "data": "vaccinationDate" },
+                    { "data": "nextDueDate" },
+                    { "data": "vetName", "defaultContent": "N/A" },
+                    { "data": "remarks", "defaultContent": "N/A" },
+                    {
+                        "data": "id", // Use the record's ID to build the action buttons
+                        "render": function (data, type, row) {
+                            // We build the HTML for the buttons here
+                            // The Delete action is now a button with a class and data-id
+                            return `
+                                <a href="/Vaccines/Details/${data}" class="btn btn-info btn-sm">Details</a>
+                                <a href="/Vaccines/Edit/${data}" class="btn btn-primary btn-sm">Edit</a>
+                                <button type="button" class="btn btn-danger btn-sm js-delete" data-id="${data}">Delete</button>
+                            `;
+                        },
+                        "orderable": false, // Don't allow sorting on the action column
+                        "searchable": false // Don't allow searching on the action column
+                    }
+                ]
+            });
+
+            // This is the event handler for our new delete button
+            $('#vaccinesTable').on('click', '.js-delete', function () {
+                var button = $(this);
+                var recordId = button.data('id');
+
+                Swal.fire({
+                  title: "Are you sure?",
+                  text: "This record will be permanently deleted!",
+                  icon: "warning",
+                  showCancelButton: true,
+                  confirmButtonColor: "#3085d6",
+                  cancelButtonColor: "#d33",
+                  confirmButtonText: "Yes, delete it!"
+                }).then((result) => {
+                  if (result.isConfirmed) {
+                    // If confirmed, send an AJAX request to the server's Delete action
+                    $.ajax({
+                        url: '/Vaccines/Delete/' + recordId, // Safer URL construction
+                        type: 'POST',
+                        // This header is crucial for ASP.NET Core's security
+                        headers: {
+                            "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val()
+                        },
+                        success: function(response) {
+                            if (response.success) {
+                                Swal.fire(
+                                  'Deleted!',
+                                  response.message, // Use the message from the server
+                                  'success'
+                                );
+                                // This is the magic part: refresh the table data without a page reload
+                                table.ajax.reload();
+                            } else {
+                                Swal.fire(
+                                  'Error!',
+                                  response.message, // Use the error message from the server
+                                  'error'
+                                );
+                            }
+                        }
+                    });
+                  }
+                });
+            });
+        });
+    </script>
+}
+
+@* This hidden form is required on the page. 
+The JavaScript needs it to find the anti-forgery token for secure POST requests.
+*@
+<form asp-action="Delete" method="post">
+    @Html.AntiForgeryToken()
+</form>

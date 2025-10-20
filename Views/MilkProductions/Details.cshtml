@@ -1,0 +1,32 @@
+﻿@model CowFarm.Models.MilkProduction
+@{
+    ViewData["Title"] = "Milk Production Details";
+}
+
+<div class="container my-4" style="max-width: 600px;">
+    <div class="card shadow-sm p-4">
+        <h2 class="text-center mb-4" style="color:#2a6f4b;">Milk Production Details</h2>
+
+        <dl class="row">
+            <dt class="col-sm-4">Cow Name</dt>
+            <dd class="col-sm-8">@Model.Cow?.Name</dd>
+
+            <dt class="col-sm-4">Date</dt>
+            <dd class="col-sm-8">@Model.Date.ToShortDateString()</dd>
+
+            <dt class="col-sm-4">Quantity (L)</dt>
+            <dd class="col-sm-8">@Model.Quantity</dd>
+
+            <dt class="col-sm-4">Shift</dt>
+            <dd class="col-sm-8">@Model.Shift</dd>
+
+            <dt class="col-sm-4">Remarks</dt>
+            <dd class="col-sm-8">@Model.Remarks</dd>
+        </dl>
+
+        <div class="text-center">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-success">Edit</a>
+            <a asp-action="Index" class="btn btn-outline-secondary ms-2">Back</a>
+        </div>
+    </div>
+</div>

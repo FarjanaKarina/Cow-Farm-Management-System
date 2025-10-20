@@ -1,0 +1,41 @@
+﻿@model IEnumerable<CowFarm.Models.MilkProduction>
+@{
+    ViewData["Title"] = "Milk Production Records";
+}
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4" style="color:#2a6f4b;">Milk Production Records</h2>
+    <p class="text-center">
+        <a asp-action="Create" class="btn btn-primary">Add New Record</a>
+    </p>
+
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Cow</th>
+                <th>Date</th>
+                <th>Quantity (L)</th>
+                <th>Shift</th>
+                <th>Remarks</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Cow?.Name</td>
+                    <td>@item.Date.ToShortDateString()</td>
+                    <td>@item.Quantity</td>
+                    <td>@item.Shift</td>
+                    <td>@item.Remarks</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-success">Edit</a>
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info ms-1">Details</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger ms-1">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

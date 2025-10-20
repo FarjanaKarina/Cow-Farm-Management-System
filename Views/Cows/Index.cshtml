@@ -1,0 +1,63 @@
+﻿@model IEnumerable<CowFarm.Models.Cow>
+@{
+    ViewData["Title"] = "Cow List";
+}
+
+<div class="container py-5">
+    <div class="card shadow-lg border-0 rounded-3">
+        <div class="card-body">
+            <h2 class="text-center text-primary fw-bold mb-4">🐮 Cow Management</h2>
+
+            <div class="text-end mb-3">
+                <a asp-action="Create" class="btn btn-success fw-semibold">➕ Add New Cow</a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light fw-semibold">
+                        <tr class="text-center">
+                            <th>Name</th>
+                            <th>Breed</th>
+                            <th>Birth Date</th>
+                            <th>Gender</th>
+                            <th>Status</th>
+                            <th>Weight (kg)</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr class="text-center">
+                                <td>@item.Name</td>
+                                <td>@item.Breed</td>
+                                <td>@item.BirthDate.ToString("yyyy-MM-dd")</td>
+                                <td>@item.Gender</td>
+                                <td>
+                                    @if (item.Status == CowFarm.Models.Status.Healthy)
+                                    {
+                                        <span class="badge bg-success">@item.Status</span>
+                                    }
+                                    else if (item.Status == CowFarm.Models.Status.Sick)
+                                    {
+                                        <span class="badge bg-danger">@item.Status</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning text-dark">@item.Status</span>
+                                    }
+                                </td>
+                                <td>@item.Weight</td>
+                                <td>
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-primary me-2">✏️ Edit</a>
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info text-white me-2">🔍 View</a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">🗑 Delete</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

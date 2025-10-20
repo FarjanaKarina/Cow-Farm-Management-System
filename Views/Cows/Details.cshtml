@@ -1,0 +1,37 @@
+﻿@model CowFarm.Models.Cow
+@{
+    ViewData["Title"] = "Cow Details";
+}
+
+<div class="container py-5" style="max-width: 700px;">
+    <div class="card shadow-lg border-0 rounded-3">
+        <div class="card-body">
+            <h2 class="text-center text-info fw-bold mb-4">🐄 Cow Details</h2>
+
+            <dl class="row">
+                <dt class="col-sm-4 fw-semibold">Name</dt>
+                <dd class="col-sm-8">@Model.Name</dd>
+
+                <dt class="col-sm-4 fw-semibold">Breed</dt>
+                <dd class="col-sm-8">@Model.Breed</dd>
+
+                <dt class="col-sm-4 fw-semibold">Birth Date</dt>
+                <dd class="col-sm-8">@Model.BirthDate.ToString("yyyy-MM-dd")</dd>
+
+                <dt class="col-sm-4 fw-semibold">Gender</dt>
+                <dd class="col-sm-8">@Model.Gender</dd>
+
+                <dt class="col-sm-4 fw-semibold">Status</dt>
+                <dd class="col-sm-8">@Model.Status</dd>
+
+                <dt class="col-sm-4 fw-semibold">Weight (kg)</dt>
+                <dd class="col-sm-8">@Model.Weight</dd>
+            </dl>
+
+            <div class="d-flex justify-content-between mt-4">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary fw-semibold">✏️ Edit</a>
+                <a asp-action="Index" class="btn btn-outline-secondary fw-semibold">⬅️ Back to List</a>
+            </div>
+        </div>
+    </div>
+</div>

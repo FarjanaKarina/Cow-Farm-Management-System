@@ -1,0 +1,33 @@
+﻿@model CowFarm.Models.Vaccine
+@{
+    ViewData["Title"] = "Vaccine Details";
+}
+
+<div class="container mt-4">
+    <div class="card p-4 shadow-sm" style="max-width:600px;">
+        <h2 class="text-center mb-4" style="color:#2a6f4b;">Vaccine Details</h2>
+        <dl class="row">
+            <dt class="col-sm-4">Cow</dt>
+            <dd class="col-sm-8">@Model.Cow?.Name</dd>
+
+            <dt class="col-sm-4">Vaccine Name</dt>
+            <dd class="col-sm-8">@Model.VaccineName</dd>
+
+            <dt class="col-sm-4">Vaccination Date</dt>
+            <dd class="col-sm-8">@Model.VaccinationDate.ToShortDateString()</dd>
+
+            <dt class="col-sm-4">Next Due Date</dt>
+            <dd class="col-sm-8">@Model.NextDueDate.ToShortDateString()</dd>
+
+            <dt class="col-sm-4">Veterinarian</dt>
+            <dd class="col-sm-8">@Model.VetName</dd>
+
+            <dt class="col-sm-4">Remarks</dt>
+            <dd class="col-sm-8">@Model.Remarks</dd>
+        </dl>
+        <div class="text-center">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+            <a asp-action="Index" class="btn btn-secondary ms-2">Back</a>
+        </div>
+    </div>
+</div>
